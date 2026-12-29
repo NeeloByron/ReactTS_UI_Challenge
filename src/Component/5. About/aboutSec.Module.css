@@ -1,112 +1,93 @@
-/*Main section*/
+/* Main section: stacked on phones */
 .aboutMain {
-    display: flex;
-    flex-wrap: wrap;
-    background-color: #1b222b;
-    justify-content: center;
-    align-items: center;
-    padding: 1.5rem;
-    gap: 3.5rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 3rem max(1.25rem, (100% - 1100px) / 2);
+  background-color: #1b222b;
 }
 
-/* about card the first one with the <p> without a className*/
-/* 1 */
-.aboutCard .JustImagine {
-    font-family: "Poppins", sans-serif;
-    font-size: 4rem;
-    color: #fff;
-    width: 22vw;
+/* 1. Text card */
+.JustImagine {
+  margin: 0;
+  color: #fff;
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+  line-height: 1.2;
 }
 
-/* about card the second one with the strewberry image */
-/* 2 */
+/* 2. Strawberry image */
 .aboutCard img {
-    display: block;
-    width: 89%;
-    height: 32rem;
-    border-radius: 10px;
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 8px;
 }
 
-/* 3. third card the background white color */
+/* 3. White card */
 .aboutCardBackground {
-   display: block;
-    width: 50rem;
-    height: 32rem;
-    background-color: #fff;
-    border-radius: 10px;
-    align-items: center;
-    text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  align-self: stretch;
+  padding: 1.5rem;
+  border-radius: 8px;
+  background-color: #fff;
+  color: #000;
+  text-align: center;
 }
 
-/* 3.1 the about background white color card*/
-.aboutCard {
-    display: block;
-    width: 53rem;
-    height: auto;
-   
+.aboutCardBackground h1,
+.aboutCardBackground h2 {
+  margin: 0;
+  font-family: "Nunito", sans-serif;
+  font-size: 1.5rem;
 }
 
-/* 4. the font and postioning of h2*/
-.aboutCardBackground .EBEE {
-   font-family: 'Nunito', 'ExtraLight';
-   font-size: 2rem;
+.aboutCardBackground p {
+  margin: 0.75rem 0 0;
 }
 
-/* 5. the font and postioning of h1*/
-.aboutCardBackground h1 {
-    font-family: 'Nunito', 'ExtraLight';
-    font-size: 2.2rem;
-    margin-left: 3rem;
+.aboutCardBackground hr {
+  width: 60%;
+  margin: 0.75rem 0 0;
+  border: 0;
+  border-top: 1px solid #ccc;
 }
 
-/* 6 the font and positiong for the <p> of Wotv class*/
-.aboutCardBackground .Wotv {
-    color: black;
-    font-size: 1.5rem;
-    margin-top: 1.2rem;
-    margin-bottom: 0.3rem;
-}
-
-/* 7 the font and postioning of a the first divider line */
-.aboutCardBackground .diverOne {
-     border-bottom: rem solid black; 
-     width: 16.2rem;
-}
-
-/* 8 the font and positioning of Ruoedll class*/
-.aboutCardBackground, .Ruoedll {
-    color: black;
-    font-size: 1.3rem;
-    margin-top: 0.2rem;
-    margin-bottom: 0.3rem;
-}
-
-/* 9 the font and positioning of divider two class*/
-.aboutCardBackground .diverTwo {
-     border-bottom:  black; 
-     width: 10rem;
-     margin-bottom: 1rem;
-}
-
-/* 10 Head more button styling */
 .aboutCardBackground button {
-    font-size: 1.2rem;
-    width: 12rem;
-    height: 4rem;
-    border-radius: 5px;
-    color: #fff;
-    background-color: #e05f23;
-    border: none;
-    cursor: pointer;
+  margin-top: 1.25rem;
+  padding: 0.75rem 1.75rem;
+  border: none;
+  border-radius: 6px;
+  background-color: #e05f23;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
 }
 
 .aboutCardBackground button:hover {
-    color: #e05f23;
-    background-color: #fff;
+  background-color: #000;
 }
 
-/* 11. Hover over the 3 main cards */
-.aboutCard:hover {
-    transform: translateY(20px);
+.aboutCard,
+.aboutCardBackground {
+  transition: transform 0.2s ease;
 }
 
+.aboutCard:hover,
+.aboutCardBackground:hover {
+  transform: translateY(-8px);
+}
+
+/* Wide screens: three columns */
+@media (min-width: 900px) {
+  .aboutMain {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
