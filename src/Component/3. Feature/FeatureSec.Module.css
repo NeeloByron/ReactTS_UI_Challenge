@@ -1,86 +1,68 @@
-/* 1. Main feature section*/
+/* Main feature section: stacked on phones */
 .mainFeature {
-    display: flex;
-    flex-wrap: wrap;
-    background-color: #1b222b;
-    color: #fff;
-    justify-content: center;
-    padding: 1.5rem;
-    gap: 40.5rem;
-}
-
-.FeatureSecOrangeGlass {
-    width: 56rem;
-}
-
-.FeatureSecOrangeGlass img {
-    height: 34rem;
-    width: 66rem;
-    border-radius: 5px;
-}
-
-/* Orange and text class for the card */
-.orangeAndText {
-    width: 53rem;
-    height: 22rem;
-}
-
-.orangeAndText .MainTextImgAndText img {
-    width: 17rem;
-    height: 11rem;
-}
-
-.FeatureSecOrangeGlass {
-    width: 66rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+  gap: 2rem;
+  padding: 3rem max(1.25rem, (100% - 1100px) / 2);
+  background-color: #1b222b;
+  color: #fff;
 }
 
 .Orange {
-    font-size: 45px;
-    font-family: 'Nunito', sans-serif;
-    font-weight: 700;
-    margin-top: 4.5rem;
-    margin-bottom: 4rem;
+  margin: 0 0 1.5rem;
+  font-family: "Nunito", sans-serif;
+  font-weight: 700;
+  font-size: clamp(2rem, 5vw, 3rem);
+}
+
+/* half orange next to the text, wraps if there's no room */
+.MainTextImgAndText {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.MainTextImgAndText img {
+  width: 120px;
+}
+
+.MainText {
+  flex: 1 1 200px;
 }
 
 .MainText p {
-    color:#f0f5fc;
-    font-size: 2.4rem;
-    margin-bottom: 4rem;
+  color: #f0f5fc;
+  font-size: 1.05rem;
 }
 
-/*Button*/
 .MainText button {
-    width: 12rem;
-    height: 4rem;
-    color: #fff;
-    font-size: 1.1rem;
-    font-weight: 600;
-    border-radius: 5px;
-    background-color: #e05f23;
-    border: none; /*or outline: none*/
+  padding: 0.75rem 1.75rem;
+  border: none;
+  border-radius: 6px;
+  background-color: #e05f23;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
 }
 
 .MainText button:hover {
-    color: #050505;
+  background-color: #fff;
+  color: #e05f23;
 }
 
-
-/*Button*/
-.MainText button {
-    width: 16rem;
-    height: 5rem;
-    color: #fff;
-    font-size: 2rem;
-    border-radius: 5px;
-    background-color: #e05f23;
-    border: none; /*or outline: none*/
+.FeatureSecOrangeGlass img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 6px;
 }
 
-.MainText button:hover {
-    color: #e05f23;
-    background-color: #fff;
-}
-
-.MainTextImgAndText {
-    display: flex;
+/* Tablet and up: two columns */
+@media (min-width: 768px) {
+  .mainFeature {
+    grid-template-columns: 1fr 1fr;
+  }
 }
