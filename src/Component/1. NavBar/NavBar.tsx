@@ -38,12 +38,14 @@ function NavBar () {
             <span className={`menu ${isOpen ? 'cross' : 'hamburger'}`}></span>
           </button>
 
-           <ul className='nav-links'>
+           <ul className={`nav-links ${isOpen ? 'open' : ''}`}>
                {navLinks.map((link) => (
                  <li key={link.path}>
-                   <Link to={link.path}>{link.label}</Link>
-                </li>
-                 ))}
+                   <Link to={link.path} onClick={() => setIsOpen(false)}>
+                     {link.label}
+                   </Link>
+                 </li>
+               ))}
             </ul>
 
           {/*first icon either location or profile is not specified*/}

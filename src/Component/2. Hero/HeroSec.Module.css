@@ -1,81 +1,61 @@
 .mainContainerBackground {
-    display: flex;
-    flex-wrap: wrap;
-    min-height: 820px;
-    width: 100%;
-    background: url(@/assets/BerryBowl.png) no-repeat;
-    background-size: cover;
-    background-position: center;
-    position: relative;
-    color: #fff;
-    align-items: center;
-    padding: 0 4rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 3rem;
+  min-height: clamp(480px, 60vw, 700px);
+  padding: 1.5rem max(1.25rem, (100% - 1100px) / 2) 3rem;
+  /* dark fade on the left keeps the text readable */
+  background:
+    linear-gradient(90deg, rgb(0 0 0 / 0.65), transparent 80%),
+    url(@/assets/BerryBowl.png) center / cover no-repeat;
+  color: #fff;
 }
 
-/*Restrauarant name & singin button*/
+/* Restaurant name and sign in button */
 .PrelumAndSignIn {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    position: absolute;
-    top: 3rem;
-    left: 11rem;
-    right: 23rem;
-}
-
-/*Text and button container*/
-.TextSection {
-    position: absolute;
-    left: 10rem;
-    top: 18rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
 }
 
 .P1 {
-   font-family: "Poppins", sans-serif;
-   font-size: 2.8rem; 
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(1rem, 2.5vw, 1.5rem);
 }
 
-h1 {
-    font-family: 'Poppins', sans-serif;
-    font-weight: 600;
-    font-size: 9.20rem;
-    width: 1rem;
+.TextSection h1 {
+  max-width: 6ch;
+  margin: 0 0 1rem;
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  font-size: clamp(3rem, 9vw, 6rem);
+  line-height: 1.1;
 }
 
 .P2 {
-    font-size: 2.6rem;
+  max-width: 24ch;
+  font-weight: 600;
+  font-size: clamp(1rem, 2.2vw, 1.35rem);
 }
 
-/*learn more button*/
+/* Both buttons share one style */
+.PrelumAndSignIn button,
 .TextSection button {
-    width: 16rem;
-    height: 5.95rem;
-    background-color: #e05f23;
-    font-size: 1.61rem;
-    border-radius: 8px;
-    border: none;
-    color: #fff;
-    cursor: pointer;
+  padding: 0.75rem 1.75rem;
+  border: none;
+  border-radius: 6px;
+  background-color: #e05f23;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
 }
 
+.PrelumAndSignIn button:hover,
 .TextSection button:hover {
-    color: #e05f23;
-    background-color: #fff;
-}
-
-/*Sign up button */
-.PrelumAndSignIn button {
-    width: 14rem;
-    height: 5.5rem;
-    font-size: 1.59rem;
-    border-radius: 8px;
-    background-color: #e05f23;
-    color: #fff;
-    cursor: pointer;
-    border: none;
-}
-
-.PrelumAndSignIn button:hover {
-    color: #e05f23;
-    background-color: #fff;
+  background-color: #fff;
+  color: #e05f23;
 }

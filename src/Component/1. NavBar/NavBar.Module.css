@@ -83,4 +83,11 @@
   background-color: #2c343d;
 }
 
+.nav-links { display: none; }
+.nav-links.open { display: grid; }
+
+@media (min-width: 900px) {
+  .menu-toggle { display: none; }
+  .nav-links, .nav-links.open { display: flex; position: static; }
+}
 
