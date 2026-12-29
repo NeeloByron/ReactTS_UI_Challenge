@@ -1,91 +1,92 @@
-/*1. Main footer section */
+/* Main footer: one column on phones */
 .footerMain {
-    display: flex;
-    flex-wrap: wrap;
-    background-color: #10171f;
-    color: #fff;
-    padding: 3.5rem;
-    justify-content: center;
-    align-items: center;
-    gap: 3.5rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  padding: 3rem max(1.25rem, (100% - 1100px) / 2);
+  background-color: #10171f;
+  color: #fff;
 }
 
-/*2. first image card that has the berries*/
-.footerCard img {
-    display: block;
-    border-radius: 5px;
-    width: 35rem;
-    height: 28rem;
-}
-/*2.1 Footercard main*/
+/* 1. Berry image with HELLO box on top */
 .footerCard {
-    padding: 1.2rem;
-    display: inline-block;
-    justify-content: center;
-    align-items: center;
-    width: 52rem;
-    height: 38rem;
-    border-radius: 10px;
+  position: relative;
 }
 
-/*3. The fresh, vitamin and Ore container*/
+.footerCard:first-child img {
+  width: 100%;
+  height: 100%;
+  max-height: 300px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.helloBox {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  padding: 0.75rem 1.5rem;
+  background-color: #fff;
+  color: #000;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+/* Section headings */
+.footerCard > h1 {
+  margin: 0 0 1.25rem;
+  font-family: "Nunito", sans-serif;
+  font-size: 1.3rem;
+}
+
+/* 2. Fresh, Vitamin, Organic */
 .subFooterCard {
-     display: flex;
-     gap: 40px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  text-align: center;
 }
 
-/*4. h1 font and sizes */
-.ourMenu  {
-    font-family: 'Nunito', sans-serif;
-    
+.subFooterCard img {
+  display: block;
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  margin: 0 auto 0.5rem;
 }
 
-/*5. icons settings */
-.fresh .icon1 , .vitamin .icon2, .OreAnic .icon3 {
-    width: 60px;
-    height: 100%;
+.subFooterCard h1 {
+  margin: 0 0 0.25rem;
+  font-size: 1rem;
 }
 
-/*6. fresh container */
-.fresh, .vitamin, .OreAnic {
-    width: 70px;
-    height: 26px;
+.subFooterCard p {
+  margin: 0;
+  font-size: 0.8rem;
 }
 
-/* 7. h1 font size */
-.fresh h1, .vitamin h1, .OreAnic h1 {
-    display:inline-flex;
-    font-size: 2rem;
+/* 3. Opening hours: day on the left, time on the right */
+.daysAndhours > span {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.35rem 0;
 }
 
-.daysAndhours {
-    margin-top: 12px;
+.daysAndhours br {
+  display: none;
 }
 
-.footerCard h1 {
-    font-size: 2.5rem;
+/* Tablet: two columns */
+@media (min-width: 768px) {
+  .footerMain {
+    grid-template-columns: 1fr 1fr;
+  }
 }
 
-/* 8 Hello. text */
- .helloBox {
-    position: absolute;
-}
-
-.OreAnic img {
-    width: 112px;
-    height: 80px;
-}
-
-.OreAnic h1 {
-    font-size: 2rem;
-}
-
-.vitamin h1 {
-    font-size: 2rem;
-}
-
-.iconLinks {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
+/* Laptop: three columns */
+@media (min-width: 1024px) {
+  .footerMain {
+    grid-template-columns: 1fr 1.3fr 1fr;
+  }
 }
